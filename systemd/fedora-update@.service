@@ -1,0 +1,9 @@
+[Unit]
+Description=Update Fedora packages and Flatpaks for %i
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=UPDATE_USER=%i
+ExecStart=/usr/local/sbin/fedora-update
