@@ -1,2 +1,10 @@
-# Enable completion in SSH Manager (SSHM)
-source <(sshm completion bash)
+# Generate SSHM completions only on the first Tab after `sshm`.
+if command -v sshm &>/dev/null && ! complete -p sshm &>/dev/null; then
+    _load_sshm_completion() {
+        complete -r sshm
+        source <(sshm completion bash)
+        # Tell Bash to retry with the newly registered completion.
+        return 124
+    }
+    complete -F _load_sshm_completion sshm
+fi

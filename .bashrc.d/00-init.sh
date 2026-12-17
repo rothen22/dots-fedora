@@ -1,15 +1,6 @@
 #!/bin/bash
-# .bashrc.d/00-init.sh - One-time initialization tasks
-
-BASHRC_INIT_FILE="$HOME/.bashrc_initialized"
-
-# Only run once per login shell
-if [ ! -f "$BASHRC_INIT_FILE" ]; then
-    # One-time setup tasks
-    export GPG_TTY=$(tty)
-    
-    # Add other one-time tasks here
-    # Example: Create directories, set permissions, etc.
-    
-    touch "$BASHRC_INIT_FILE"
+# GPG needs the current terminal, which can change between tabs.
+if [[ -t 0 && ! /dev/stdin -ef ${GPG_TTY:-} ]]; then
+    GPG_TTY=$(tty)
+    export GPG_TTY
 fi

@@ -5,23 +5,25 @@ if [ -f /etc/bashrc ]; then
     . /etc/bashrc
 fi
 
-# Source personal aliases
+# Check each directory separately, including at the end of PATH.
+if [[ :$PATH: != *:"$HOME/bin":* ]]; then
+    PATH="$HOME/bin${PATH:+:$PATH}"
+fi
+if [[ :$PATH: != *:"$HOME/.local/bin":* ]]; then
+    PATH="$HOME/.local/bin${PATH:+:$PATH}"
+fi
+export PATH
+
+# Remote commands need PATH, but not the prompt, completions or SSH setup.
+[[ $- == *i* ]] || return 0
+
 if [ -f ~/.bash_aliases ]; then
     . ~/.bash_aliases
 fi
 
-# User specific environment
-if ! [[ "$PATH" =~ "$HOME/.local/bin:$HOME/bin:" ]]; then
-    PATH="$HOME/.local/bin:$HOME/bin:$PATH"
-fi
-export PATH
-
-# Source modular configs
-if [ -d ~/.bashrc.d ]; then
-    for rc in ~/.bashrc.d/*; do
-        if [ -f "$rc" ]; then
-            . "$rc"
-        fi
-    done
-fi
+# Skip backups left by the installer and editors.
+for rc in ~/.bashrc.d/*; do
+    [[ -f $rc && $rc != *.bak && $rc != *~ ]] || continue
+    . "$rc"
+done
 unset rc

@@ -5,7 +5,7 @@ alias ls="lsd -lAh"
 alias h="hx"
 alias cat="bat"
 alias ff="fastfetch"
-
+alias qq="exit"
 # Copy, move & remove
 alias cp="cp -iv"
 alias mv="mv -iv"

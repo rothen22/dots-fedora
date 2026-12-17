@@ -137,6 +137,10 @@ echo ""
 # Editors
 echo -e "${BLUE}Editors:${NC}"
 install_package "helix" "hx"
+# Fedora packages the configured Tokyo Night theme separately from hx.
+if rpm -q helix &>/dev/null && ! rpm -q helix-themes &>/dev/null; then
+    sudo dnf install -y helix-themes
+fi
 echo ""
 
 # File utilities
